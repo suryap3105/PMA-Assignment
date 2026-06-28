@@ -1,0 +1,2 @@
+model,accuracy,balanced_accuracy,macro_f1,roc_auc
+Binary Logistic Regression,0.8352434257285004,0.8397065959303849,0.8221555879348115,0.9263644033540479

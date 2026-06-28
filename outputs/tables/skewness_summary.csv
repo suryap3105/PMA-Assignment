@@ -1,0 +1,49 @@
+feature,skewness,abs_skewness,handling_decision
+air_quality_Sulphur_dioxide,-166.97262846924716,166.97262846924716,clip/log1p for modeling
+wind_kph,118.78697430036874,118.78697430036874,clip/log1p for modeling
+wind_mph,118.6698255637012,118.6698255637012,clip/log1p for modeling
+pressure_in,104.41033394192695,104.41033394192695,clip/log1p for modeling
+pressure_mb,104.33719777301513,104.33719777301513,clip/log1p for modeling
+gust_kph,69.59574800858783,69.59574800858783,clip/log1p for modeling
+gust_mph,69.59218128884477,69.59218128884477,clip/log1p for modeling
+precip_mm,18.25014584684736,18.25014584684736,clip/log1p for modeling
+precip_in,18.07520958226243,18.07520958226243,clip/log1p for modeling
+air_quality_PM10,16.881008843701743,16.881008843701743,clip/log1p for modeling
+air_quality_Carbon_Monoxide,13.515400114322064,13.515400114322064,clip/log1p for modeling
+air_quality_PM2.5,9.100216454949276,9.100216454949276,clip/log1p for modeling
+log1p_precip_mm,4.228275820331881,4.228275820331881,clip/log1p for modeling
+air_quality_PM10_clean,4.079579591464583,4.079579591464583,clip/log1p for modeling
+precip_mm_clean,4.057034467087284,4.057034467087284,clip/log1p for modeling
+air_quality_Nitrogen_dioxide,3.264224969244482,3.264224969244482,clip/log1p for modeling
+air_quality_PM2.5_clean,2.7546481608497926,2.7546481608497926,clip/log1p for modeling
+air_quality_gb-defra-index,2.0636192656319823,2.0636192656319823,clip/log1p for modeling
+air_quality_us-epa-index,1.5691551207060925,1.5691551207060925,clip/log1p for modeling
+air_quality_Ozone,1.2852414814402382,1.2852414814402382,clip/log1p for modeling
+visibility_km,1.0519982149016447,1.0519982149016447,clip/log1p for modeling
+gust_kph_clean,1.0504114965822922,1.0504114965822922,clip/log1p for modeling
+log1p_air_quality_Carbon_Monoxide,1.0468668558481973,1.0468668558481973,clip/log1p for modeling
+wind_kph_clean,0.9594500867306146,0.9594500867306146,no special transform needed
+uv_index,0.9503157238456837,0.9503157238456837,no special transform needed
+temperature_celsius,-0.827940417452864,0.827940417452864,no special transform needed
+temperature_fahrenheit,-0.8279247132489518,0.8279247132489518,no special transform needed
+feels_like_celsius,-0.784905919538381,0.784905919538381,no special transform needed
+feels_like_fahrenheit,-0.7847050298706775,0.7847050298706775,no special transform needed
+temperature_celsius_clean,-0.7267804299478933,0.7267804299478933,no special transform needed
+air_quality_Ozone_clean,0.7029021944775657,0.7029021944775657,no special transform needed
+humidity,-0.6668739695258485,0.6668739695258485,no special transform needed
+humidity_clean,-0.6571399141144848,0.6571399141144848,no special transform needed
+visibility_miles,0.5682153629611207,0.5682153629611207,no special transform needed
+log1p_air_quality_PM10,0.5338119805501196,0.5338119805501196,no special transform needed
+latitude,-0.30463874907449645,0.30463874907449645,no special transform needed
+cloud,0.2520251197470575,0.2520251197470575,no special transform needed
+pressure_mb_clean,0.17809801926251742,0.17809801926251742,no special transform needed
+wind_degree,0.17474857472723487,0.17474857472723487,no special transform needed
+log1p_air_quality_PM2.5,0.17334469496489008,0.17334469496489008,no special transform needed
+hour,0.11260628641009361,0.11260628641009361,no special transform needed
+log1p_wind_kph,0.05324833218189191,0.05324833218189191,no special transform needed
+day_of_year,0.040038196144540295,0.040038196144540295,no special transform needed
+month,0.032520552743797185,0.032520552743797185,no special transform needed
+longitude,0.009573595614252972,0.009573595614252972,no special transform needed
+log1p_gust_kph,0.0030560617217646573,0.0030560617217646573,no special transform needed
+moon_illumination,-0.0006147517075781558,0.0006147517075781558,no special transform needed
+last_updated_epoch,-0.0005216389516776413,0.0005216389516776413,no special transform needed

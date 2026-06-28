@@ -1,0 +1,2 @@
+rows,columns,countries,cities,start_date,end_date,missing_cells,avg_temp_c,avg_precip_mm,avg_pm25
+150075,62,211,268,2024-05-16,2026-06-28,0,21.317329335332335,0.131824087956022,23.486205731556066

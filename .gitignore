@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.agents/
+DEMO_VIDEO_SCRIPT.md
+.ipynb_checkpoints/
+.venv/
+venv/
+data/raw/*
+!data/raw/.gitkeep
+reports/*.pdf
+reports/rendered/

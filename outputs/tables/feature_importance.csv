@@ -1,0 +1,12 @@
+feature,permutation_rmse_increase,importance_method
+humidity_mean,0.09783051953925237,validation-set permutation
+temp_mean,0.07691115674448912,validation-set permutation
+temp_ma30,0.04667830867012649,validation-set permutation
+pm25_mean,0.0289913634336542,validation-set permutation
+temp_delta,0.013967906031392715,validation-set permutation
+pressure_mean,0.011642753768608719,validation-set permutation
+temp_ma7,-0.017382046771940624,validation-set permutation
+precip_mean,-0.02039393521413772,validation-set permutation
+wind_mean,-0.046989889314010304,validation-set permutation
+day_sin,-0.04876268154717711,validation-set permutation
+day_cos,-0.06473682549642985,validation-set permutation
