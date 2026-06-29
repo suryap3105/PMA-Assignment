@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather App | PM Accelerator Assessment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="weather-app" aria-labelledby="app-title">
+        <canvas id="weather-canvas" aria-hidden="true"></canvas>
+        <div class="photo-layer photo-current" aria-hidden="true"></div>
+        <div class="photo-layer photo-next" aria-hidden="true"></div>
+        <div class="atmosphere-layer" aria-hidden="true"></div>
+
+        <aside class="side-glass" aria-label="Weather controls">
+          <div class="wordmark">
+            <span>Weather App</span>
+          </div>
+
+          <form id="weather-form" class="search-panel">
+            <label for="location-input">Search location</label>
+            <div class="search-control">
+              <input id="location-input" name="location" type="text" placeholder="Brooklyn, Mumbai, Eiffel Tower" autocomplete="off" required />
+              <button type="submit" aria-label="Search weather"></button>
+            </div>
+            <button id="current-location-button" class="text-button" type="button">Use current location</button>
+          </form>
+
+          <section class="map-module" aria-label="Selected location map">
+            <div class="map-frame">
+              <iframe
+                class="js-mini-map"
+                title="Selected location map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=72.76%2C18.96%2C73.01%2C19.18&layer=mapnik&marker=19.07283%2C72.88261"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <a class="js-side-location" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">Open interactive map</a>
+          </section>
+
+          <form id="record-form" class="plan-module">
+            <input type="hidden" id="record-id" />
+            <label for="record-location">Trip watch</label>
+            <input id="record-location" type="text" placeholder="Location to monitor" required />
+            <div class="date-grid">
+              <input id="start-date" type="date" required aria-label="Start date" />
+              <input id="end-date" type="date" required aria-label="End date" />
+            </div>
+            <textarea id="record-notes" rows="2" placeholder="Optional note"></textarea>
+            <div class="plan-actions">
+              <button type="submit" id="save-record-button">Keep</button>
+              <button type="button" id="reset-record-button">Clear</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="main-weather">
+          <header class="top-line">
+            <p class="place-line">
+              <span aria-hidden="true"></span>
+              <strong class="js-current-place">Search any location</strong>
+              <em class="js-current-date"></em>
+            </p>
+            <div class="top-actions">
+              <div class="download-control">
+                <select id="export-format" aria-label="Download format">
+                  <option value="json">JSON</option>
+                  <option value="csv">CSV</option>
+                  <option value="md">Markdown</option>
+                  <option value="xml">XML</option>
+                </select>
+                <button type="button" id="export-button">Download</button>
+              </div>
+            </div>
+          </header>
+
+          <div id="weather-error" class="message error-message" hidden></div>
+          <div id="weather-loading" class="message loading-message" hidden>Fetching live weather...</div>
+
+          <section id="weather-result" class="weather-result" hidden></section>
+
+          <section id="weather-empty" class="weather-empty" aria-label="Weather preview">
+            <div class="temperature-row">
+              <strong>--°</strong>
+              <dl>
+                <div><dt>H</dt><dd>--°</dd></div>
+                <div><dt>L</dt><dd>--°</dd></div>
+              </dl>
+            </div>
+            <h1 id="app-title">Search weather</h1>
+            <p>Enter a place or use your current location to load live conditions, map context, and a five-day curve.</p>
+          </section>
+
+          <section class="recent-strip" aria-labelledby="records-title">
+            <div>
+              <p>Recently searched</p>
+              <h2 id="records-title">Saved locations</h2>
+            </div>
+            <button id="refresh-records-button" class="text-button" type="button">Refresh</button>
+          </section>
+          <div id="record-error" class="message error-message" hidden></div>
+          <div id="records-list" class="records-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="assessment-footer">
+      <strong>PM Accelerator</strong>
+      <span>
+        PM Accelerator helps aspiring and working product professionals build job-ready skills through practical
+        product training, mentorship, community, and real-world product thinking.
+      </span>
+    </footer>
+
+    <template id="weather-template">
+      <article class="hero-reading">
+        <div>
+          <div class="temperature-row">
+            <strong class="js-temp"></strong>
+            <dl>
+              <div><dt>H</dt><dd class="js-high"></dd></div>
+              <div><dt>L</dt><dd class="js-low"></dd></div>
+            </dl>
+          </div>
+          <h1 id="app-title" class="js-condition"></h1>
+        </div>
+        <p class="js-weather-copy"></p>
+      </article>
+
+      <section class="metric-line" aria-label="Current weather details">
+        <div><span>Feels</span><strong class="js-feels"></strong></div>
+        <div><span>Humidity</span><strong class="js-humidity"></strong></div>
+        <div><span>Wind</span><strong class="js-wind"></strong></div>
+        <div><span>Rain</span><strong class="js-rain"></strong></div>
+        <div><span>AQI</span><strong class="js-aqi"></strong></div>
+      </section>
+
+      <section class="forecast-scene" aria-label="Forecast trend">
+        <svg class="js-forecast-line" viewBox="0 0 760 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="forecast-days js-forecast"></div>
+      </section>
+    </template>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

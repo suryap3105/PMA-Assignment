@@ -1,107 +1,146 @@
-# Weather Trend Forecasting and Weather Risk Analysis
+# Weather App
 
-Data science project for a technical assessment.
+Full-stack weather application for the PM Accelerator AI Engineer Intern technical assessment.
 
-## Project Objective
+Completed assessment: **Tech Assessment #1 and Tech Assessment #2**.
 
-This project analyzes the Kaggle **World Weather Repository / Global Weather Repository** dataset to forecast weather trends and demonstrate data cleaning, skewness analysis, class imbalance analysis, imbalance handling, exploratory data analysis, anomaly detection, ARIMA-family model comparison, logistic regression, ensemble forecasting, feature importance, PCA diagnostics, environmental analysis, and spatial/geographical analysis.
+The app lets a user search for real weather by city, town, landmark, postal code, or GPS coordinates, view current conditions and a 5-day forecast, save date-range location plans to SQLite, update or delete saved records, and export stored data as JSON, CSV, Markdown, or XML.
 
-Dataset: <https://www.kaggle.com/datasets/nelgiriyewithana/global-weather-repository/code>
+## Why This Matches the Brief
 
-## Repository Structure
+### Frontend requirements
+
+- Location search supports city/town/landmark/postal-code style text and raw GPS coordinates.
+- Browser geolocation lets users view weather for their current location.
+- Current weather is shown with temperature, feels-like temperature, humidity, wind, rain, and the plain current condition.
+- 5-day forecast is displayed as a clean temperature trend.
+- Error states are handled for missing locations, invalid input, geolocation denial, external API failures, and invalid date ranges.
+- UI is responsive across desktop, tablet, and phone breakpoints.
+- Frontend is written in HTML, CSS, and JavaScript only. No Python or Java frontend framework is used.
+
+### Backend requirements
+
+- REST-style API endpoints are implemented with Python standard-library HTTP handling.
+- SQLite is used for persistence.
+- CREATE stores a location, validated date range, notes, resolved coordinates, and retrieved weather data.
+- READ lists all saved requests and reads individual request records.
+- UPDATE refreshes a saved request after validating the new location/date range.
+- DELETE removes saved records.
+- Data export is available in JSON, CSV, Markdown, and XML.
+- Extra API integrations include Open-Meteo Air Quality, OpenStreetMap/Nominatim location fallback and map links, and Wikipedia location context.
+
+## Tech Stack
+
+- Frontend: HTML, CSS, vanilla JavaScript, Three.js, anime.js
+- Backend: Python 3 standard library
+- Database: SQLite
+- Weather APIs: Open-Meteo Forecast, Archive, Geocoding, and Air Quality APIs
+- Extra context APIs: OpenStreetMap/Nominatim, Wikipedia summary API, and OpenStreetMap map links
+
+No paid API key is required. Open-Meteo, OpenStreetMap/Nominatim, Wikimedia, and Unsplash-hosted visual assets are used without hardcoded secrets.
+
+## Project Structure
 
 ```text
 .
+|-- app.py
+|-- static/
+|   |-- index.html
+|   |-- styles.css
+|   `-- app.js
 |-- data/
-|   `-- raw/
-|       `-- GlobalWeatherRepository.csv
-|-- outputs/
-|   |-- figures/
-|   `-- tables/
-|-- reports/
-|   |-- Weather_Trend_Forecasting_Report.docx
-|   `-- weather_trend_report.md
-|-- src/
-|   `-- weather_trend_analysis.ipynb
+|   `-- weather_app.sqlite3        # created automatically at runtime
 |-- requirements.txt
-`-- README.md
+|-- DEMO_VIDEO_SCRIPT.md
+|-- src/                           # optional previous analysis notebook
+|-- reports/                       # optional previous analysis report
+`-- outputs/                       # optional previous analysis outputs
 ```
-
-The raw dataset is ignored by Git because it is downloaded from Kaggle. Keep the CSV locally at `data/raw/GlobalWeatherRepository.csv` before running the notebook.
 
 ## How to Run
 
-1. Install dependencies:
+1. Use Python 3.10 or newer.
+
+2. Install requirements. The app uses the Python standard library only, so this command is intentionally lightweight:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Download the Kaggle dataset and place the CSV at:
+3. Start the server:
 
-```text
-data/raw/GlobalWeatherRepository.csv
+```bash
+python app.py
 ```
 
-3. Open the notebook and run all cells:
+4. Open the app:
 
 ```text
-src/weather_trend_analysis.ipynb
+http://127.0.0.1:8000
 ```
 
-4. Open the generated report:
+To use another port:
+
+```bash
+python app.py 8080
+```
+
+## API Endpoints
 
 ```text
-reports/Weather_Trend_Forecasting_Report.docx
+GET    /api/health
+GET    /api/weather?location=Mumbai
+GET    /api/weather?latitude=19.076&longitude=72.8777
+GET    /api/records
+GET    /api/records/{id}
+POST   /api/records
+PUT    /api/records/{id}
+DELETE /api/records/{id}
+GET    /api/export?format=json
+GET    /api/export?format=csv
+GET    /api/export?format=md
+GET    /api/export?format=xml
 ```
 
-## Methodology
+Example create request:
 
-The project uses `last_updated` as the time-series field, converts it to daily aggregates, and forecasts global average temperature. The cleaning pipeline parses dates, checks missing values, standardizes categorical weather conditions, measures skewness, and creates winsorized/log-transformed modeling copies so extreme observations do not dominate distance-based models.
+```json
+{
+  "location": "Mumbai",
+  "start_date": "2026-06-29",
+  "end_date": "2026-07-03",
+  "notes": "Monsoon travel planning"
+}
+```
 
-The forecasting section compares:
+## Validation Rules
 
-- Moving Average
-- EWMA
-- Exponential smoothing
-- ARIMA
-- SARIMA
-- ARIMAX
-- SARIMAX
-- Seasonal analog ensemble
-- Regime-aware analog ensemble
-- Adaptive stability ensemble
+- Location is required unless latitude and longitude are provided.
+- Latitude must be between -90 and 90.
+- Longitude must be between -180 and 180.
+- Date format must be `YYYY-MM-DD`.
+- Start date cannot be after end date.
+- Date range is limited to 31 days to keep requests focused and responsive.
+- Historical requests cannot start before 1940-01-01.
+- Forecast requests cannot extend more than 16 days into the future.
 
-Advanced analysis includes:
+## PM Accelerator Requirement
 
-- Skewness diagnostics and handling decisions
-- Rain-risk class imbalance analysis
-- Imbalance handling with prototype classifiers and logistic regression
-- Binary rain-occurrence classification with macro F1 and ROC/AUC curves
-- Robust z-score anomaly detection
-- Feature importance using permutation RMSE increase
-- PCA diagnostic analysis for correlated and duplicated-unit features
-- Air quality correlation analysis
-- Regional climate summaries from timezone-derived regions
-- Spatial visualization using latitude and longitude
+The app includes a PM Accelerator note in the footer. The PM Accelerator description is intentionally short and professional so it fits naturally in the product instead of appearing as a pasted block of text.
 
-## Key Deliverables
+## Demo Video
 
-- `src/weather_trend_analysis.ipynb` - main notebook with explanations and code.
-- `reports/Weather_Trend_Forecasting_Report.docx` - final report for submission.
-- `reports/weather_trend_report.md` - Markdown version of the report.
-- `outputs/figures/` - generated visualizations.
-- `outputs/tables/model_metrics.csv` - model evaluation metrics.
-- `outputs/tables/future_30_day_forecast.csv` - 30-day temperature forecast.
-- `outputs/tables/feature_importance.csv` - model explainability output.
-- `outputs/tables/skewness_summary.csv` - skewness diagnostics.
-- `outputs/tables/rain_class_imbalance.csv` - class imbalance diagnostics.
-- `outputs/tables/imbalance_handling_metrics.csv` - imbalance handling results.
-- `outputs/tables/rain_occurrence_metrics.csv` - binary rain occurrence macro F1 and ROC AUC.
-- `outputs/tables/pca_explained_variance.csv` - PCA diagnostic output.
-- `outputs/tables/top_weather_anomalies.csv` - anomaly detection output.
-- `DEMO_VIDEO_SCRIPT.md` - short narration outline for the requested 1-2 minute demo video.
+Use `DEMO_VIDEO_SCRIPT.md` for a 1-2 minute walkthrough covering:
 
-## Notes
+- the app UI,
+- real-time weather lookup,
+- current-location lookup,
+- 5-day forecast,
+- CRUD persistence,
+- export formats,
+- error handling,
+- and the code structure.
 
-This implementation is intentionally explainable and lightweight. It avoids overly complex deep learning and avoids simple regression, while still covering advanced assessment requirements in a realistic project style.
+## Notes for Evaluators
+
+The repository also contains an earlier weather trend analysis notebook and report. The main technical-assessment deliverable is the full-stack app in `app.py` and `static/`.

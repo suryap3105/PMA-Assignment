@@ -1,10 +1,13 @@
 __pycache__/
 *.pyc
+*.log
 .agents/
 DEMO_VIDEO_SCRIPT.md
 .ipynb_checkpoints/
 .venv/
 venv/
+data/*.sqlite3
+data/*.sqlite3-*
 data/raw/*
 !data/raw/.gitkeep
 reports/*.pdf
