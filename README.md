@@ -3,7 +3,7 @@
 Data science project for a technical assessment.
 
 ## Project Objective
-PM Accelerator helps aspiring and working product professionals build job-ready skills through practical product training, mentorship, community, and real-world product thinking.
+**PM Accelerator** helps aspiring and working product professionals build job-ready skills through practical product training, mentorship, community, and real-world product thinking.
 
 This project analyzes the Kaggle **World Weather Repository / Global Weather Repository** dataset to forecast weather trends and demonstrate data cleaning, skewness analysis, class imbalance analysis, imbalance handling, exploratory data analysis, anomaly detection, ARIMA-family model comparison, logistic regression, ensemble forecasting, feature importance, PCA diagnostics, environmental analysis, and spatial/geographical analysis.
 
