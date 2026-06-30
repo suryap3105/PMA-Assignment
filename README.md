@@ -124,23 +124,6 @@ Example create request:
 - Historical requests cannot start before 1940-01-01.
 - Forecast requests cannot extend more than 16 days into the future.
 
-## PM Accelerator Requirement
-
-The app includes a PM Accelerator note in the footer. The PM Accelerator description is intentionally short and professional so it fits naturally in the product instead of appearing as a pasted block of text.
-
-## Demo Video
-
-Use `DEMO_VIDEO_SCRIPT.md` for a 1-2 minute walkthrough covering:
-
-- the app UI,
-- real-time weather lookup,
-- current-location lookup,
-- 5-day forecast,
-- CRUD persistence,
-- export formats,
-- error handling,
-- and the code structure.
-
 ## Notes for Evaluators
 
 The repository also contains an earlier weather trend analysis notebook and report. The main technical-assessment deliverable is the full-stack app in `app.py` and `static/`.
