@@ -101,7 +101,6 @@ Advanced analysis includes:
 - `outputs/tables/rain_occurrence_metrics.csv` - binary rain occurrence macro F1 and ROC AUC.
 - `outputs/tables/pca_explained_variance.csv` - PCA diagnostic output.
 - `outputs/tables/top_weather_anomalies.csv` - anomaly detection output.
-- `DEMO_VIDEO_SCRIPT.md` - short narration outline for the requested 1-2 minute demo video.
 
 ## Notes
 
